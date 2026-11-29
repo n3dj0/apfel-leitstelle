@@ -2,6 +2,10 @@
 
 A native SwiftUI dashboard for services on an Apple Silicon Mac running macOS 14 or later. The overview combines host CPU, unified memory, and storage with a persistent service watchlist.
 
+![System overview showing host resource usage and a watchlist with status, ports, CPU, and memory for each service.](docs/screenshots/overview.png)
+
+*Example watchlist on a Mac mini, with sample readings for Jellyfin, Transmission, Syncthing, and LM Studio.*
+
 ## Run the app
 
 Open **Apfel Leitstelle.app** from the release archive, or build a local copy from the project directory with the Xcode command-line tools installed.
@@ -19,6 +23,10 @@ The build produces an arm64-only, ad-hoc signed application. The release archive
 2. Search by name, executable path, image, or port. The **Apps**, **Background**, and **Containers** filters narrow the list.
 3. Select an item and choose **Add Service**. The dashboard starts collecting its available metrics.
 4. Click its row to inspect port bindings, PIDs or image, CPU, memory, uptime or container status, and a detected web address. **Configure** lets you rename the entry and override its web address, including a custom scheme, port, or path.
+
+<img src="docs/screenshots/transmission-details.png" width="620" alt="Transmission container details showing resource usage, runtime status, web address, and TCP and UDP port bindings.">
+
+*In this example, Transmission’s web interface is available on Mac port `19091`, which Docker maps to port `9091` inside the container.*
 
 The sidebar controls the refresh interval. **⌘R** refreshes immediately. Removing a watch only removes it from the dashboard. The watchlist, address overrides, and sample interval are stored in local app preferences. CPU history and the activity feed cover the current session.
 
